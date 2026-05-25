@@ -48,6 +48,7 @@ public class CourseService {
             collegeInfo.setContactInfo((String) adminUser.get("contactInfo"));
             collegeInfo.setFullName((String) adminUser.get("fullName"));
             collegeInfo.setEmail((String) adminUser.get("email"));
+            collegeInfo.setProfileImageUrl((String) adminUser.get("profileImageUrl"));
 
             course.setCollege(collegeInfo);
         }

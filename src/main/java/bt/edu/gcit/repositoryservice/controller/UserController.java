@@ -5,6 +5,7 @@ import bt.edu.gcit.repositoryservice.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.Map;
@@ -51,5 +52,10 @@ public class UserController {
     public ResponseEntity<String> deleteUser(@PathVariable String id) {
         userService.deleteUser(id);
         return ResponseEntity.ok("User removed successfully.");
+    }
+
+    @PostMapping("/{id}/upload-image")
+    public ResponseEntity<User> uploadProfileImage(@PathVariable String id, @RequestParam("file") MultipartFile file) {
+        return ResponseEntity.ok(userService.uploadProfileImage(id, file));
     }
 }

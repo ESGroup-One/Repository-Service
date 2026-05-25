@@ -8,6 +8,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
+import org.springframework.web.multipart.MultipartFile;
+
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -19,6 +23,9 @@ public class UserService {
 
     @Autowired
     private CourseRepository courseRepository;
+
+    @Autowired
+    private Cloudinary cloudinary;
 
     public List<User> findAllUsers() {
         return userRepository.findAll().stream()
@@ -115,5 +122,36 @@ public class UserService {
         response.put("aggregatePercentage", Math.round(aggregate * 100.0) / 100.0);
 
         return response;
+    }
+
+    public User uploadProfileImage(String id, MultipartFile file) {
+        // 1. Verify user exists
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+
+        // 2. Validate file is not empty
+        if (file.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "File is empty");
+        }
+
+        try {
+            // Optional: You can specify folder and public_id named after the user id to
+            // structure your Cloudinary media asset bank
+            Map<?, ?> uploadResult = cloudinary.uploader().upload(file.getBytes(), ObjectUtils.asMap(
+                    "folder", "nsps_profile_images",
+                    "public_id", "user_" + id,
+                    "overwrite", true));
+
+            // 3. Extract secure URL from Cloudinary response
+            String imageUrl = (String) uploadResult.get("secure_url");
+
+            // 4. Update and save user document
+            user.setProfileImageUrl(imageUrl);
+            return userRepository.save(user);
+
+        } catch (Exception e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to upload image to Cloudinary",
+                    e);
+        }
     }
 }

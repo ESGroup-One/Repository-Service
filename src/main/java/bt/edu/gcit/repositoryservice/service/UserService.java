@@ -72,9 +72,6 @@ public class UserService {
         userRepository.deleteById(id);
     }
 
-    /**
-     * Logic adapted from superAdminController.js getCounts
-     */
     public Map<String, Long> getGlobalSystemCounts() {
         Map<String, Long> counts = new HashMap<>();
         List<User> allUsers = userRepository.findAll();
@@ -87,9 +84,6 @@ public class UserService {
         return counts;
     }
 
-    /**
-     * Logic adapted from superAdminController.js getAggregatePercentage
-     */
     public Map<String, Object> calculateAggregate(String userId) {
         User student = findUserById(userId);
 

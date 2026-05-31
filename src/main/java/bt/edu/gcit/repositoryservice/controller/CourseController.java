@@ -4,6 +4,7 @@ import bt.edu.gcit.repositoryservice.entity.Course;
 import bt.edu.gcit.repositoryservice.service.CourseService;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -39,8 +40,8 @@ public class CourseController {
     }
 
     @GetMapping("/my-count")
-    public ResponseEntity<Long> getMyCourseCount(@RequestHeader("Authorization") String token) {
-        long count = courseService.getCourseCountByAdmin(token);
-        return ResponseEntity.ok(count);
+    public ResponseEntity<Map<String, Long>> getMyCourseCount(@RequestHeader("Authorization") String token) {
+        Map<String, Long> adminCounts = courseService.getAdminDashboardCounts(token);
+        return ResponseEntity.ok(adminCounts);
     }
 }

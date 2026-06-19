@@ -27,6 +27,8 @@ public class Course {
     private LocalDateTime application_dateline;
     private Integer gov_seats;
     private Integer self_finance_seats;
+    private Integer views = 0;
+    private Integer applications = 0;
 
     @CreatedDate
     private LocalDateTime createdAt;
